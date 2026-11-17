@@ -143,6 +143,100 @@ export const RESUME_DATA = {
     "SQL",
     "C++",
   ],
+  openSource: [
+    {
+      title: "TorchRL",
+      pullRequests: [
+        { label: "#4610", href: "https://github.com/pytorch/rl/pull/4610" },
+      ],
+      techStack: ["pytorch/rl", "Merged", "GRPO"],
+      description:
+        "Fixed MCAdvantage so GRPO groups with identical fractional rewards get exactly zero advantage, instead of a nonzero value left over from float32 rounding.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/pytorch/rl/pull/4610",
+      },
+    },
+    {
+      title: "verl",
+      pullRequests: [
+        { label: "#8377", href: "https://github.com/verl-project/verl/pull/8377" },
+        { label: "#8378", href: "https://github.com/verl-project/verl/pull/8378" },
+      ],
+      techStack: ["verl-project/verl", "Open PRs", "Triton"],
+      description:
+        "Numerics fixes to the torch logprob path and the Triton fused linear cross-entropy kernel, so a confidently predicted label keeps its logprob and gradient in fp32.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/verl-project/verl/pulls?q=is%3Apr+author%3Acatherinelee274",
+      },
+    },
+    {
+      title: "miles",
+      pullRequests: [
+        { label: "#4330", href: "https://github.com/radixark/miles/pull/4330" },
+        { label: "#4333", href: "https://github.com/radixark/miles/pull/4333" },
+        { label: "#4698", href: "https://github.com/radixark/miles/pull/4698" },
+        { label: "#4715", href: "https://github.com/radixark/miles/pull/4715" },
+        { label: "#4781", href: "https://github.com/radixark/miles/pull/4781" },
+        { label: "#4782", href: "https://github.com/radixark/miles/pull/4782" },
+        { label: "#4783", href: "https://github.com/radixark/miles/pull/4783" },
+        { label: "#4784", href: "https://github.com/radixark/miles/pull/4784" },
+      ],
+      techStack: ["radixark/miles", "Open PRs", "RL Post-training"],
+      description:
+        "Fixes to reward grading (boxed math answers, GPQA letter matching, answers inside <think>) and to rollout reliability, such as failing the run when an inference engine dies.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/radixark/miles/pulls?q=is%3Apr+author%3Acatherinelee274",
+      },
+    },
+    {
+      title: "prime-rl",
+      pullRequests: [
+        { label: "#4272", href: "https://github.com/PrimeIntellect-ai/prime-rl/pull/4272" },
+      ],
+      techStack: ["PrimeIntellect-ai/prime-rl", "Draft PR", "Numerics"],
+      description:
+        "Fix that keeps confident-target logprobs and gradients in the LM head and the RL logprob computation.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/PrimeIntellect-ai/prime-rl/pull/4272",
+      },
+    },
+    {
+      title: "SkyRL",
+      pullRequests: [
+        { label: "#2491", href: "https://github.com/NovaSky-AI/SkyRL/pull/2491" },
+      ],
+      techStack: ["NovaSky-AI/SkyRL", "Draft PR", "RL Post-training"],
+      description:
+        "Work-in-progress feature adding an ADAPO controller to SkyRL's training stack.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/NovaSky-AI/SkyRL/pull/2491",
+      },
+    },
+    {
+      title: "Llama in Triton",
+      pullRequests: [
+        { label: "#11", href: "https://github.com/triton-lang/kernels/pull/11" },
+      ],
+      techStack: ["triton-lang/kernels", "Open PR", "GPU MODE Hackathon"],
+      description:
+        "Wrote a fused softmax Triton kernel with tests for triton-lang/kernels, and wired it and the argmax kernel into Llama's generation path.",
+      logo: EvercastLogo,
+      link: {
+        label: "github.com",
+        href: "https://github.com/triton-lang/kernels/pull/11",
+      },
+    },
+  ],
   projects: [
     {
       title: "Multilingual Safety Representations",
@@ -171,21 +265,6 @@ export const RESUME_DATA = {
       link: {
         label: "github.com",
         href: "https://github.com/catherinelee274/Diffusion-Benchmarking",
-      },
-    },
-    {
-      title: "Llama in Triton",
-      techStack: [
-        "GPU MODE Hackathon",
-        "Open Source",
-        "Triton",
-      ],
-      description:
-        "Contributed the softmax and argmax Triton kernels upstream to triton-lang/kernels, and wired them into Llama's generation path.",
-      logo: EvercastLogo,
-      link: {
-        label: "github.com",
-        href: "https://github.com/triton-lang/kernels",
       },
     },
     {
