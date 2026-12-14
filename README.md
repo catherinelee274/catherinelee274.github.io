@@ -4,4 +4,4 @@ Personal website. A single self-contained `index.html` with inline CSS: no frame
 
 To preview, open `index.html` in a browser.
 
-Pushes to `v3_7_26_2024` deploy to GitHub Pages via `.github/workflows/pages.yml`.
+Pushes to `rebuild-static-site` deploy to GitHub Pages via `.github/workflows/pages.yml`.

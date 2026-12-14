@@ -2,7 +2,7 @@ name: Deploy static site to Pages
 
 on:
   push:
-    branches: ["v3_7_26_2024"]
+    branches: ["rebuild-static-site"]
   workflow_dispatch:
 
 permissions:
