@@ -25,7 +25,9 @@
   .role { color:var(--muted); margin:0; }
   .where { color:var(--muted); margin:0 0 8px; font-size:.95rem; }
   nav { margin:0 0 40px; font-size:.95rem; display:flex; flex-wrap:wrap; gap:4px 16px; }
-  h2 { font-size:1.15rem; margin:44px 0 12px; padding-top:24px; border-top:1px solid var(--line); }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  h2 { scroll-margin-top:16px; font-size:1.15rem; margin:44px 0 12px; padding-top:24px; border-top:1px solid var(--line); }
   h3 { margin:24px 0 6px; color:var(--muted); font-weight:600;
        text-transform:uppercase; letter-spacing:.06em; font-size:.8rem; }
   p { margin:0 0 12px; }
@@ -67,7 +69,7 @@
   models on my RTX 3090, eventually resorting to cloud compute--all while
   wearing a shirt that showcases the Chinchilla Scaling Laws.</p>
 
-  <h2>Open Source — Post-Training RL</h2>
+  <h2 id="open-source">Open Source — Post-Training RL</h2>
 
   <h3>Merged</h3>
   <ul>
@@ -125,8 +127,6 @@
 
   <h3>Research</h3>
   <ul>
-    <li><strong>SeqCF</strong> — sequential recommendation with
-      sparse-autoencoder concept vectors, at Prime Video.</li>
     <li><a href="https://github.com/catherinelee274/cohere-safety-representations">TinyAya safety representations</a> —
       how harmfulness and refusal representations change across fine-tuning
       stages and languages: a mechanistic study of TinyAya's base, global, and

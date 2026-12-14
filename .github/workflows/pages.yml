@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html favicon.ico apple-touch-icon.png _site/
+          cp -r open-source _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
