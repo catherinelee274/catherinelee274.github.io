@@ -37,6 +37,10 @@
   code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em;
          background:var(--code); padding:.1em .35em; border-radius:4px; }
   .when { color:var(--muted); font-size:.9rem; }
+  .item { margin:18px 0; }
+  .item p { margin:2px 0 0; }
+  .item .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 16px; }
+  .item .sub { color:var(--muted); font-size:.95rem; }
   footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line);
            color:var(--muted); font-size:.9rem; }
   footer nav { margin:0 0 8px; font-size:.9rem; }
@@ -61,12 +65,18 @@
   focus is post-training RL, RL environments, and open-source contributions to
   post-training libraries.</p>
 
+  <p>On any given day, you'll likely find me fitting models on my RTX 3090,
+  eventually resorting to cloud compute, all while wearing a shirt that
+  showcases the Chinchilla Scaling Laws.</p>
+
   <h2>Open Source — Post-Training RL</h2>
 
   <h3>Merged</h3>
   <ul>
     <li><a href="https://github.com/pytorch/rl/pull/4610">pytorch/rl #4610</a> —
-      GRPO advantage-estimation bugfix.</li>
+      GRPO advantage-estimation bugfix: fixed <code>MCAdvantage</code> so GRPO groups with
+      identical fractional rewards get exactly zero advantage, instead of a
+      nonzero value left over from float32 rounding.</li>
     <li><a href="https://github.com/radixark/miles/pull/4781">radixark/miles #4781</a> —
       DrGRPO reducer reads Miles' parallel state instead of Megatron's <code>mpu</code>.</li>
     <li><a href="https://github.com/radixark/miles/pull/4330">radixark/miles #4330</a> —
@@ -86,15 +96,137 @@
   that adjusts the clipping threshold per iteration.
   <span class="when">Open PR #2491</span></p>
 
+  <h3>Open PRs</h3>
+  <ul>
+    <li>radixark/miles
+      <a href="https://github.com/radixark/miles/pull/4333">#4333</a>,
+      <a href="https://github.com/radixark/miles/pull/4698">#4698</a>,
+      <a href="https://github.com/radixark/miles/pull/4715">#4715</a>,
+      <a href="https://github.com/radixark/miles/pull/4782">#4782</a>,
+      <a href="https://github.com/radixark/miles/pull/4783">#4783</a>,
+      <a href="https://github.com/radixark/miles/pull/4784">#4784</a> —
+      fixes to reward grading (GPQA letter matching, answers inside
+      <code>&lt;think&gt;</code>) and to rollout reliability, such as failing
+      the run when an inference engine dies.</li>
+    <li>verl-project/verl
+      <a href="https://github.com/verl-project/verl/pull/8377">#8377</a>,
+      <a href="https://github.com/verl-project/verl/pull/8378">#8378</a> —
+      numerics fixes to the torch logprob path and the Triton fused linear
+      cross-entropy kernel, so a confidently predicted label keeps its logprob
+      and gradient in fp32.</li>
+    <li><a href="https://github.com/PrimeIntellect-ai/prime-rl/pull/4272">PrimeIntellect-ai/prime-rl #4272</a> —
+      keeps confident-target logprobs and gradients in the LM head and the RL
+      logprob computation. <span class="when">Draft PR</span></li>
+    <li><a href="https://github.com/triton-lang/kernels/pull/11">triton-lang/kernels #11</a> —
+      Llama in Triton: a fused softmax Triton kernel with tests, wired with the
+      argmax kernel into Llama's generation path.
+      <span class="when">GPU MODE Hackathon</span></li>
+  </ul>
+
   <h2>Projects</h2>
 
-  <h3>SeqCF</h3>
-  <p>Sequential recommendation with sparse-autoencoder concept vectors, at
-  Prime Video.</p>
+  <h3>Research</h3>
+  <ul>
+    <li><strong>SeqCF</strong> — sequential recommendation with
+      sparse-autoencoder concept vectors, at Prime Video.</li>
+    <li><a href="https://github.com/catherinelee274/cohere-safety-representations">TinyAya safety representations</a> —
+      how harmfulness and refusal representations change across fine-tuning
+      stages and languages: a mechanistic study of TinyAya's base, global, and
+      regional variants in six languages, using linear probes and sparse
+      autoencoders on decoder activations. With Cohere's Tiny Aya expedition.</li>
+  </ul>
 
-  <h3>TinyAya safety representations</h3>
-  <p>How harmfulness and refusal representations change across fine-tuning
-  stages and languages. With Cohere's Tiny Aya expedition.</p>
+  <h3>Side projects</h3>
+  <ul>
+    <li><a href="https://github.com/catherinelee274/Diffusion-Benchmarking">Diffusion LCM with DPO</a> —
+      Latent Consistency Model fine-tuned with Direct Preference Optimization,
+      plus benchmarks comparing sample quality against the base diffusion model
+      at matched step counts.</li>
+    <li><a href="https://github.com/catherinelee274/llava-alignment">VLM Alignment</a> —
+      fine-tuning LLaVA with preference alignment to study how a reward signal
+      reshapes a vision-language model's responses.</li>
+    <li><a href="https://github.com/catherinelee274/fraud_detection">Fraud Detection</a> —
+      click-fraud model predicting whether a mobile ad click leads to a real
+      app download, trained on a heavily imbalanced dataset.</li>
+    <li><a href="https://github.com/catherinelee274/Barcelona-Prediction">Barcelona Prediction</a> —
+      models built on Barcelona's open city data to forecast traffic accidents
+      and air pollution levels.</li>
+    <li><a href="https://github.com/catherinelee274/Machine-Learning-Reading-Group">Machine Learning Reading Group</a> —
+      a casual reading group I host, working through recent machine learning
+      papers with friends.</li>
+  </ul>
+
+  <h3>Hackathon winners</h3>
+  <ul>
+    <li><a href="https://github.com/catherinelee274/virtual-try-on-team">Virtual Try On</a> —
+      diffusion-based app that renders a garment onto a person's photo from a
+      single reference image.</li>
+    <li><a href="https://github.com/gits-lit/place.it/">Place.it</a> —
+      city planning tool for sketching proposed urban changes and visualizing
+      them on a map before they're built.</li>
+    <li><a href="https://github.com/ayushupneja/Bikeable">Bikeable</a> —
+      scores Boston bike routes by safety, learning from crash and street data
+      to steer riders toward safer paths.</li>
+    <li><a href="https://github.com/DevinMui/pictionary">PictRNNary</a> —
+      multiplayer Pictionary where a recurrent network draws the sketches
+      players race to guess.</li>
+  </ul>
+
+  <h2>Experience</h2>
+
+  <div class="item">
+    <div class="head"><strong><a href="https://www.amazon.com/">Amazon</a></strong> <span class="when">2025 – Present</span></div>
+    <div class="sub">Machine Learning Engineer</div>
+    <p>Software engineering and machine learning for recommendation systems at
+    Amazon Prime Video Personalization and Discovery.</p>
+  </div>
+  <div class="item">
+    <div class="head"><strong><a href="https://www.lamini.ai/">Lamini AI</a></strong> <span class="when">2024</span></div>
+    <div class="sub">Machine Learning Engineer</div>
+    <p>Building the LLM platform for engineers to use customized, private
+    models for their data. Building the training and finetuning abilities
+    underneath, for better performing models compared to general-purpose LLMs.</p>
+  </div>
+  <div class="item">
+    <div class="head"><strong><a href="https://google.com">Google</a></strong> <span class="when">2022 – 2024</span></div>
+    <div class="sub">Software Engineer</div>
+    <p>YouTube Ads Creative Optimization.</p>
+  </div>
+  <div class="item">
+    <div class="head"><strong><a href="https://www.snap.com/">Snapchat</a></strong> <span class="when">2021</span></div>
+    <div class="sub">Software Engineer, Machine Learning Intern</div>
+    <p>Vision Transformers on the Perception team.</p>
+  </div>
+  <div class="item">
+    <div class="head"><strong><a href="https://www.adobe.com/">Adobe</a></strong> <span class="when">2020</span></div>
+    <div class="sub">Machine Learning Intern</div>
+    <p>Explored multi-arm bandit algorithms for content recommendation
+    (<a href="https://huazhengwang.github.io/papers/SIGIR16_CoLin_Wu.pdf">collaborative contextual bandits</a>)
+    such as LinUCB for personalization and used GloVe embeddings for queries.</p>
+  </div>
+  <div class="item">
+    <div class="head"><strong><a href="https://www.amazon.jobs/en/teams/product-imaging">Amazon</a></strong> <span class="when">2019</span></div>
+    <div class="sub">Software Engineer Intern</div>
+    <p>Built a fullstack application in Java using microservices, API Gateway,
+    AWS Lambda, Kinesis, CloudFormation, DynamoDB, S3, CQRS, Event Sourcing,
+    and Dependency Injection. Created a reactive dashboard to monitor the
+    statuses of individual contract workflows with JavaScript (SvelteJS).</p>
+  </div>
+
+  <h2>Education</h2>
+
+  <div class="item">
+    <div class="head"><strong>Stanford University</strong> <span class="when">2024 – Current</span></div>
+    <div class="sub">Artificial Intelligence Graduate Certificate</div>
+  </div>
+  <div class="item">
+    <div class="head"><strong>University of California, San Diego</strong> <span class="when">2019 – 2022</span></div>
+    <div class="sub">Bachelor's Degree in Computer Science</div>
+  </div>
+
+  <h2>Skills</h2>
+  <p>LLM Post-training · PyTorch · OpenAI Triton · Kubernetes · Docker ·
+  PostgreSQL · SQL · C++</p>
 
   <footer>
     <nav aria-label="Links">
